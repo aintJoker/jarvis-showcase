@@ -1,0 +1,146 @@
+.tasks ul { list-style: none; margin: 0; padding: 0; }
+.tasks .list { margin-top: 14px; display: grid; gap: 6px; }
+.tasks .task {
+  border-radius: 8px; background: #1b1c20; box-shadow: inset 0 1px 3px rgb(0 0 0 / .6); border-left: 3px solid transparent;
+  transition: border-color .3s, background .3s;
+}
+.tasks .task.active { border-left-color: var(--accent); background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, #1b1c20), #1b1c20 60%); }
+.tasks .row { position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 8px 10px 12px; cursor: pointer; }
+/* 🔒 + × (and 🔔 while it's off) appear over the end of the row on hover, fading in over the name */
+.tasks .tools {
+  position: absolute; right: 6px; top: 50%; translate: 0 -50%; display: flex; align-items: center; gap: 2px;
+  padding: 2px 0 2px 22px; background: linear-gradient(90deg, transparent, #1b1c20 20px);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.tasks .row:hover .tools, .tasks .tools:focus-within, .tasks .tools.open { opacity: 1; pointer-events: auto; }
+.tasks .namebox { flex: 1; min-width: 0; }
+.tasks .name { overflow-wrap: anywhere; }
+.tasks .row > .namebox { cursor: grab; } /* drag a task onto the calendar's roll to block time for it */
+.tasks .task.dragging > .row { opacity: .55; }
+.tasks .task.done > .row .name, .tasks .sub.done .name { text-decoration: line-through; color: var(--faint); }
+/* A ticked task on its way out: the line drains over the whole delay, the row fades in its last moments.
+   --left is the time remaining, so a re-render picks both up where they were. */
+.tasks .task.leaving { overflow: hidden; animation: task-leave .4s linear calc(var(--left) - .4s) forwards; }
+.tasks .drain { height: 2px; background: var(--accent); box-shadow: 0 0 5px var(--accent); transform-origin: left; animation: task-drain var(--clear) linear calc(var(--left) - var(--clear)) forwards; }
+@keyframes task-leave { to { opacity: 0; transform: translateX(10px); } }
+@keyframes task-drain { to { transform: scaleX(0); } }
+.tasks .undo { border: 1px solid #3a3d44; background: #1c1d21; color: var(--ink); border-radius: 6px; padding: 3px 8px; font: 600 10px var(--mono); letter-spacing: .06em; cursor: pointer; flex: none; }
+.tasks .done-chip { font: 600 10px var(--mono); letter-spacing: .08em; color: var(--accent); white-space: nowrap; }
+.tasks .count { color: var(--faint); font: 11px var(--mono); white-space: nowrap; }
+.tasks .count:empty { display: none; }
+/* Age of a task nobody has moved (core/task-rot.js): stale yellow, rotting orange, dead red */
+.tasks .rot { font: 600 10px var(--mono); letter-spacing: .06em; white-space: nowrap; }
+.tasks .rot.r1 { color: #ffd23e; } .tasks .rot.r2 { color: #ff8a2e; } .tasks .rot.r3 { color: #ff4d4d; }
+.tasks input[type=checkbox] { width: 16px; height: 16px; margin: 0; flex: none; }
+/* Subtask progress: a segmented LED bar under the task name */
+.tasks .progress { display: flex; gap: 2px; margin-top: 5px; }
+.tasks .progress i { height: 3px; flex: 1; border-radius: 1px; background: #2e3036; }
+.tasks .progress i.on { background: var(--accent); box-shadow: 0 0 4px var(--accent); }
+.tasks .icon {
+  border: 0; background: none; color: var(--faint); cursor: pointer; font: 15px/1 system-ui, sans-serif; padding: 0;
+  width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; flex: none;
+}
+.tasks .icon:hover { color: var(--ink); background: var(--well); box-shadow: inset 0 1px 3px #000; }
+.tasks .icon.del { font-size: 17px; }
+.tasks .icon.plus { font: 600 16px/1 var(--mono); }
+.tasks .icon.plus.open { color: var(--accent); text-shadow: 0 0 6px var(--accent); }
+.tasks .icon.chev svg { display: block; transition: transform .3s; }
+.tasks .task.folded .icon.chev svg { transform: rotate(-90deg); }
+/* Subtasks hang off the task on a "circuit trace" and fold away with the chevron */
+.tasks .subs { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s var(--fold); }
+.tasks .task.folded .subs { grid-template-rows: 0fr; }
+.tasks .subs > div { min-height: 0; overflow: hidden; padding-right: 8px; }
+.tasks .sub, .tasks .subform { position: relative; display: flex; align-items: center; gap: 10px; margin-left: 38px; padding: 6px 0 6px 12px; font-size: 13.5px; }
+.tasks .sub::before, .tasks .subform::before { content: ""; position: absolute; left: -14px; top: 0; bottom: 0; width: 1px; background: #3e4147; }
+.tasks .sub:last-child::before, .tasks .subform:last-child::before { bottom: 50%; }
+.tasks .sub::after, .tasks .subform::after { content: ""; position: absolute; left: -14px; top: 50%; width: 18px; height: 1px; background: #3e4147; }
+.tasks .sub.done::after { background: color-mix(in srgb, var(--accent) 60%, #3e4147); }
+.tasks .sub .name { flex: 1; min-width: 0; }
+.tasks .sub .icon { width: 22px; height: 22px; font-size: 14px; opacity: 0; transition: opacity .15s; }
+.tasks .sub:hover .icon, .tasks .sub .icon:focus-visible { opacity: 1; }
+.tasks .subform { padding-bottom: 10px; }
+.tasks .subform form { flex: 1; }
+.tasks .subform input[type=text] { padding: 7px 10px; font-size: 13.5px; }
+.tasks .mini-btn {
+  border: 0; border-radius: 7px; padding: 7px 10px; cursor: pointer; transform: translateY(-2px);
+  font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #04210f;
+  background: linear-gradient(color-mix(in srgb, var(--accent), #fff 30%), var(--accent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 3px 0 color-mix(in srgb, var(--accent), #000 48%);
+}
+.tasks .mini-btn:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); }
+
+/* Today's all-day calendar events (tasks-calendar.js): above the tasks, with a calendar icon */
+.tasks .from-cal { margin-top: 14px; }
+.tasks .from-cal[hidden] { display: none; }
+.tasks .from-cal ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tasks .from-cal .lbl { display: flex; align-items: center; gap: 7px; font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); margin: 0 0 6px 2px; }
+.tasks .from-cal .lbl::after { content: ""; flex: 1; height: 1px; background: #2e3036; }
+.tasks .task.cal > .row { cursor: default; }
+.tasks .task.cal .when { font: 600 9.5px var(--mono); letter-spacing: .08em; color: var(--faint); margin-top: 2px; }
+.tasks .task.cal .cal-ico { color: var(--faint); flex: none; display: grid; }
+.tasks .task.cal.removing { border-left-color: #ff5a4e; }
+.tasks .task.cal.gone { opacity: 0; transform: translateX(10px); transition: opacity .5s, transform .5s; }
+/* After ticking: the countdown with UNDO, then what happened */
+.tasks .pending { display: flex; align-items: center; gap: 8px; padding: 0 10px 9px 38px; font: 600 10px var(--mono); letter-spacing: .05em; color: #ff5a4e; overflow-wrap: anywhere; }
+.tasks .pending .undo { border: 1px solid #3a3d44; background: #1c1d21; color: var(--ink); border-radius: 6px; padding: 3px 8px; font: 600 10px var(--mono); letter-spacing: .06em; cursor: pointer; }
+.tasks .pending .ok { color: var(--accent); }
+.tasks .pending .no { color: var(--faint); }
+
+/* Clipboard history (tasks-clipboard.js): a key next to Add, the list rolls open under the add row */
+.tasks .card-inner { min-width: 0; } /* long copied text must not widen the card */
+.tasks .add .clip-key { --side: #1c1d21; padding-inline: 10px; }
+.tasks .add .clip-key svg { width: 15px; height: 15px; display: block; }
+.tasks .add .clip-key.on { color: #38b6ff; }
+.tasks .clips { min-width: 0; margin: 10px 0 4px; padding: 8px; border-radius: 10px; background: var(--well); box-shadow: inset 0 2px 5px rgb(0 0 0 / .7); }
+.tasks .clips[hidden] { display: none; }
+.tasks .clips .top { display: flex; justify-content: space-between; align-items: center; font: 600 9px var(--mono); letter-spacing: .12em; color: #38b6ff; margin: 0 2px 6px; }
+.tasks .clips .top button { border: 0; background: none; padding: 0; color: var(--faint); font: inherit; letter-spacing: inherit; cursor: pointer; }
+.tasks .clips .top button:hover { color: var(--ink); }
+.tasks .clips ul { list-style: none; margin: 0; padding: 0; max-height: 236px; overflow: auto; scrollbar-width: none; }
+.tasks .clips li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; padding: 6px 7px; border-radius: 7px; cursor: pointer; }
+.tasks .clips li:hover { background: #222429; }
+.tasks .clips .txt { font-size: 12.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tasks .clips .meta { font: 9.5px var(--mono); color: var(--faint); }
+.tasks .clips .meta.link { color: #6fbfff; }
+.tasks .clips .acts { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 4px; align-items: center; opacity: 0; }
+.tasks .clips li:hover .acts, .tasks .clips li.pinned .acts { opacity: 1; }
+.tasks .clips .acts button { width: 22px; height: 22px; border-radius: 5px; border: 1px solid #34373d; background: #1b1c20; color: var(--muted); cursor: pointer; font-size: 11px; padding: 0; }
+.tasks .clips .acts button:hover { color: var(--ink); border-color: #555962; }
+.tasks .clips li.pinned .pin { color: #ffb52e; border-color: #6b5420; }
+.tasks .clips li.copied .meta::after { content: "  ✓ COPIED"; color: #39f27a; }
+.tasks .clips .empty { padding: 8px 4px; font-size: 12px; color: var(--muted); }
+.tasks .clips .foot { margin: 6px 2px 0; font: 9.5px var(--mono); color: #5f636b; }
+
+/* Secret tasks: the 🔒 on a task (on hover), the 🔒 key next to Add and the hidden shelf, amber like the private settings */
+.tasks h2 .title { user-select: none; } /* a double-click would otherwise select the word */
+.tasks .icon.lock { font-size: 12px; opacity: 0; transition: opacity .15s; }
+.tasks .row:hover .icon.lock, .tasks .icon.lock:focus-visible { opacity: 1; }
+.tasks .task.secret .icon.lock { color: #ffb52e; }
+.tasks .add .lockkey { flex: none; width: 30px; padding: 0; border: 1px solid #3a3d44; border-radius: 8px; background: #1c1d21; color: var(--faint); cursor: pointer; font-size: 13px; }
+.tasks .add .lockkey.on { color: #ffb52e; border-color: #5a4520; text-shadow: 0 0 6px #ffb52e; }
+.tasks .add.secret-mode input { border-color: #5a4520; box-shadow: inset 0 0 0 1px #5a4520; }
+.tasks .shelf { --accent: #ffb52e; margin-top: 14px; padding: 8px; border-radius: 10px; background: #191714; box-shadow: inset 0 0 0 1px #3a2f1a; }
+.tasks .shelf[hidden] { display: none; }
+.tasks .shelf .list { margin-top: 6px; }
+.tasks .shelf .lbl { display: flex; align-items: center; justify-content: space-between; gap: 7px; font: 600 9.5px var(--mono); letter-spacing: .14em; color: #ffb52e; margin: 0 0 0 2px; }
+.tasks .shelf .none { font-size: 12.5px; color: var(--faint); padding: 4px 6px; }
+
+/* RECENTLY DELETED (widgets/tasks-bin.js): tasks deleted from the phone, until the day ends */
+.tasks .bin { margin-top: 12px; }
+.tasks .bin[hidden] { display: none; }
+.tasks .bin-head { border: 0; background: none; cursor: pointer; padding: 4px 2px; font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); }
+.tasks .bin-head:hover { color: var(--ink); }
+.tasks .bin .list { margin-top: 4px; }
+.tasks .bin .binned { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; font-size: 13.5px; color: var(--muted); }
+.tasks .bin .binned .name { min-width: 0; overflow-wrap: anywhere; }
+
+/* The nag ladder (core/nags.js): 🔔 shows on hover until it's on; the chip is the start time */
+.tasks .icon.bell { font-size: 12px; opacity: 0; transition: opacity .15s; }
+.tasks .row:hover .icon.bell, .tasks .icon.bell:focus-visible { opacity: .6; }
+.tasks .icon.bell.on { opacity: 1; filter: drop-shadow(0 0 4px #ffb52e); }
+.tasks .nag-chip { flex: none; border: 0; background: none; cursor: pointer; padding: 2px 4px; border-radius: 5px; font: 600 10px var(--mono); color: #ffb52e; }
+.tasks .nag-chip:hover { background: var(--well); }
+.tasks .nag-time { flex: none; width: 84px; border: 0; border-radius: 6px; padding: 3px 5px; font: 11px var(--mono); color: var(--ink); background: var(--well); color-scheme: dark; }
+.tasks .nag-icons { display: flex; flex-wrap: wrap; gap: 1px; max-width: 110px; }
+.tasks .nag-icons button { border: 0; background: none; cursor: pointer; font-size: 12px; padding: 1px 3px; border-radius: 4px; color: var(--faint); }
+.tasks .nag-icons button.on { background: var(--well); box-shadow: inset 0 0 0 1px #ffb52e; }

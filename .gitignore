@@ -1,0 +1,16 @@
+# Windows shortcut with machine-specific paths
+*.lnk
+
+# Installed packages: package-lock.json is enough to get them back (npm ci)
+node_modules/
+
+# Voice samples made while choosing a voice: large, and easy to make again
+drafts/voice-samples/
+
+# Half-written files and logs, should any ever end up in here
+*.part
+*.tmp
+*.log
+
+# Python bytecode from running build/export-poses.py
+__pycache__/

@@ -1,0 +1,11 @@
+/* The talk bar (core/talk.js): at the bottom of the window, there only while Jarvis is hearing or answering you */
+.talk-bar { position: fixed; left: 12px; bottom: 12px; width: 416px; max-width: calc(100vw - 24px); z-index: 50; display: grid; gap: 7px; padding: 9px 11px; border-radius: 9px; border: 1px solid #3e4147; background: #1b1c20; box-shadow: 0 6px 22px rgba(0, 0, 0, .55); font-size: 13px; }
+.talk-bar[hidden] { display: none; }
+.talk-bar .status { display: flex; align-items: center; gap: 8px; font: 600 10.5px var(--mono); letter-spacing: .12em; color: var(--faint); }
+.talk-bar .status i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #ffb52e; }
+.talk-bar .status.listening { color: #39f27a; }
+.talk-bar .status.listening i { background: #39f27a; box-shadow: 0 0 7px #39f27a; }
+.talk-bar .stop { margin-left: auto; border: 0; background: none; cursor: pointer; color: var(--accent); font: 600 10px var(--mono); letter-spacing: .08em; padding: 0; }
+.talk-bar .text { overflow-wrap: anywhere; color: var(--ink); }
+.talk-bar .text.bad { color: #ff6b5e; }
+.talk-bar .go { display: flex; gap: 8px; }

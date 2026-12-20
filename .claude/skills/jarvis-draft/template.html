@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} drafts</title>
+<style>
+/* Copied from the app's Instrument styles (public/styles/base.css) by new-draft.js on {{DATE}},
+   so this draft stands alone and keeps looking the same if the app's styles change later */
+{{BASE_CSS}}
+
+/* ---- draft page: intro, option tabs, measurements ---- */
+body { flex-direction: column; align-items: center; justify-content: flex-start; } /* base.css centres a row; a column would centre vertically */
+[hidden] { display: none !important; }
+.intro { max-width: 440px; color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+.intro b { color: var(--ink); }
+.tabs { display: flex; gap: 6px; padding: 4px; margin-bottom: 10px; max-width: 440px; width: 100%; }
+.tabs button { flex: 1; border: 0; background: none; color: var(--faint); padding: 8px 4px; border-radius: 7px; cursor: pointer; font: 600 11px var(--mono); letter-spacing: .1em; }
+.tabs button.on { color: var(--ink); background: #2c2e34; box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 2px 4px #000; }
+.tabs button.pick::after { content: " ★"; color: var(--accent); }
+.option { display: none; }
+.option.on { display: grid; gap: 10px; }
+.how { font-size: 13px; color: var(--muted); margin: 0; }
+.how b { color: var(--ink); }
+.measure { font: 10.5px var(--mono); letter-spacing: .1em; color: var(--faint); text-align: right; margin-top: -4px; }
+.verdict { max-width: 440px; width: 100%; margin-top: 18px; padding: 12px 14px; font-size: 13px; color: var(--muted); border-left: 3px solid var(--accent); }
+.verdict b { color: var(--ink); }
+
+/* ---- this draft's own styles (scope real widget rules under .<widget-name>, like the app) ---- */
+</style>
+</head>
+<body>
+<div class="intro"><b>{{TITLE}} drafts.</b> TODO: one or two sentences on what this is for and what to try. Try each tab.</div>
+
+<div class="tabs" role="tablist">
+  <button class="on pick" data-opt="a">A · TODO</button>
+  <button data-opt="b">B · TODO</button>
+  <button data-opt="c">C · TODO</button>
+</div>
+
+<main>
+  <!-- A -->
+  <section class="option on" data-opt="a">
+    <p class="how">TODO: what A is, and <b>what to click or try</b>.</p>
+    <section class="card">
+      <h2><span>Card title</span><span class="h-actions">STATUS</span></h2>
+      <div class="well" style="padding: 14px">Sample content</div>
+      <p class="note">Sample note</p>
+    </section>
+  </section>
+
+  <!-- B -->
+  <section class="option" data-opt="b">
+    <p class="how">TODO: what B is, and <b>what to click or try</b>.</p>
+    <section class="card">
+      <h2><span>Card title</span></h2>
+      <div style="display: flex; gap: 10px"><button class="btn">Start</button><button class="btn ghost">Skip</button></div>
+    </section>
+  </section>
+
+  <!-- C -->
+  <section class="option" data-opt="c">
+    <p class="how">TODO: what C is, and <b>what to click or try</b>.</p>
+    <section class="card">
+      <h2><span>Card title</span></h2>
+      <form onsubmit="return false"><input type="text" placeholder="Type something"><button class="btn">Add</button></form>
+    </section>
+  </section>
+</main>
+
+<div class="verdict"><b>My pick: A.</b> TODO: why, in one or two sentences, and what it costs compared with the others.</div>
+
+<script>
+// Option tabs
+const tabs = document.querySelectorAll(".tabs button");
+tabs.forEach(t => t.onclick = () => {
+  tabs.forEach(x => x.classList.toggle("on", x === t));
+  document.querySelectorAll(".option").forEach(o => o.classList.toggle("on", o.dataset.opt === t.dataset.opt));
+  measure();
+});
+
+// Card heights under each visible option: the window is only 440 px wide and every pixel of height counts
+function measure() {
+  for (const opt of document.querySelectorAll(".option.on")) {
+    opt.querySelector(".measure")?.remove();
+    const heights = [...opt.querySelectorAll(":scope > .card, :scope > div > .card")].map(c => Math.round(c.getBoundingClientRect().height));
+    if (heights.length) opt.append(Object.assign(document.createElement("div"), { className: "measure", textContent: "CARD " + heights.join(" + ") + " PX" }));
+  }
+}
+measure();
+addEventListener("resize", measure); // the browser pane may resize to 440 px after the page has loaded
+
+// Mouse-following sheen on the cards, like public/core/sheen.js (once a frame, reads before writes)
+const main = document.querySelector("main");
+let last = null, queued = false;
+main.addEventListener("pointermove", e => {
+  last = e;
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    if (!last) return;
+    const cards = [...main.querySelectorAll(".card")];
+    const rects = cards.map(c => c.getBoundingClientRect());
+    cards.forEach((card, i) => {
+      card.style.setProperty("--mx", last.clientX - rects[i].left + "px");
+      card.style.setProperty("--my", last.clientY - rects[i].top + "px");
+    });
+  });
+});
+main.addEventListener("pointerleave", () => {
+  last = null;
+  for (const card of main.querySelectorAll(".card")) { card.style.removeProperty("--mx"); card.style.removeProperty("--my"); }
+});
+</script>
+</body>
+</html>

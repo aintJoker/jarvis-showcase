@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The phone page (drafts/phone-app-draft.html option B; ticks and deleting: drafts/phone-step2-draft.html option A), served only through phone-door.js -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jarvis">
+<meta name="theme-color" content="#141518">
+<link rel="manifest" href="/phone/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/phone/icon.png">
+<link rel="stylesheet" href="/phone/base.css">
+<link rel="stylesheet" href="/phone/phone.css">
+<title>Jarvis</title>
+</head>
+<body>
+<header class="ph-top">
+  <span class="ph-day" id="day">JARVIS</span>
+  <span class="ph-lamp" id="lamp">CONNECTING</span>
+</header>
+
+<main id="pair" hidden>
+  <section class="card">
+    <h2><span>Pair this phone</span></h2>
+    <p class="ph-text">On the PC, open ⚙ Settings, double-click SETTINGS, and press <b>PAIR A PHONE</b> under PHONE. Type the code it shows.</p>
+    <p class="ph-text ph-warn" id="installTip" hidden>Tip: add Jarvis to your Home Screen first (Share → Add to Home Screen) and pair from the icon. Safari and the Home Screen app keep separate logins.</p>
+    <form id="pairForm" class="ph-form">
+      <label class="ph-label" for="code">CODE</label>
+      <input id="code" class="ph-input ph-code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-EFGH">
+      <label class="ph-label" for="name">NAME FOR THIS PHONE</label>
+      <input id="name" class="ph-input" maxlength="40" value="iPhone">
+      <button class="btn" type="submit">Pair</button>
+      <p class="ph-text ph-err" id="pairError" hidden></p>
+    </form>
+  </section>
+</main>
+
+<main id="today" hidden>
+  <div class="ph-hello"><p id="hello"></p><p class="ph-sub" id="weather"></p></div>
+  <section class="card" id="checkinCard" hidden><h2><span>Check-in</span><span class="h-actions" id="checkinKind"></span></h2><div class="ph-checkin" id="checkin"></div></section>
+  <section class="card" id="promiseCard" hidden><h2><span>Promise</span><span class="h-actions" id="promiseState"></span></h2><div class="ph-checkin" id="promise"></div></section>
+  <section class="card ph-nagcard" id="nagCard" hidden><h2><span>Nag</span><span class="h-actions" id="nagCount"></span></h2><div id="nags"></div></section>
+  <section class="card" id="minuteCard"><h2><span>Your minute</span><span class="h-actions" id="minuteKind"></span></h2><p class="ph-streak" id="streak" hidden></p><div id="minute"></div>
+    <div class="ph-urge"><button class="btn ghost" id="urgeBtn" type="button">I'M ABOUT TO SCROLL</button><span class="ph-sub" id="urges"></span></div></section>
+  <section class="card diet" id="dietCard" hidden><h2><span>Diet</span><span class="h-actions" id="dietCount"></span></h2><div id="diet"></div></section>
+  <section class="card" id="dailyCard"><h2><span>Daily</span><span class="h-actions"><button type="button" id="dailyKind">DAY ▸ WEEK</button></span></h2><div class="ph-daily" id="daily"></div></section>
+  <section class="card" id="medsCard" hidden><h2><span>Medicine</span><span class="h-actions" id="medsCount"></span></h2><div class="well" id="meds"></div></section>
+  <section class="card" id="workCard" hidden><h2><span>Workout</span><span class="h-actions" id="workTime"></span></h2><p class="ph-wsub" id="workSub" hidden></p><div id="work"></div><p class="ph-bad" id="workBad" hidden></p><div class="ph-answer" id="workAnswer"></div></section>
+  <section class="card"><h2><span>Today</span></h2><div class="well" id="events"></div></section>
+  <section class="card" id="shopCard" hidden><h2><span>Shopping</span><span class="h-actions" id="shopCount"></span></h2><div id="shopDue"></div><div id="shop"></div>
+    <div class="ph-mkeys"><button class="btn ghost" id="storeBtn" type="button">AT THE STORE</button></div></section>
+  <section class="card" id="moneyCard" hidden><h2><span>Money</span><span class="h-actions">GLANCE</span></h2><p class="ph-big" id="moneyTotal"></p><p class="ph-text" id="moneyNext" hidden></p></section>
+  <section class="card"><h2><span id="tasksTitle">Tasks</span><span class="h-actions" id="tasksAt"></span></h2><div class="ph-shelf" id="shelf" hidden></div><div id="tasks"></div><div id="bin"></div><p class="ph-sub ph-hint">Swipe a task left to delete it.</p></section>
+  <section class="card"><h2><span>Coming up</span></h2><div class="well" id="soon"></div></section>
+  <p class="ph-foot"><span id="synced"></span> · <button class="ph-link" id="pushSwitch" type="button" hidden>Turn on notifications</button> · <button class="ph-link" id="unpair" type="button">Forget this phone</button></p>
+</main>
+
+<!-- The reps session screen (reps.js): opened from a tapped notification, /phone/#reps, or a double-tap on JARVIS -->
+<div class="ph-reps" id="reps" hidden></div>
+
+<form class="ph-bar" id="bar" hidden>
+  <input class="ph-input" id="say" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Tell Jarvis… (ring Ola, melk, note …)">
+  <button class="ph-mic" id="act" type="button" disabled aria-label="Talk (coming later)">●</button>
+</form>
+
+<div class="ph-dim" id="dim"></div>
+<section class="ph-sheet" id="sheet" role="dialog" aria-modal="true" aria-label="How to do this move"></section>
+
+<div class="ph-toast" id="toast" role="status"><span id="toastText"></span><span class="ph-alts" id="toastAlts"></span><button type="button" id="toastUndo">UNDO</button></div>
+
+<script type="module" src="/phone/phone.js"></script>
+</body>
+</html>

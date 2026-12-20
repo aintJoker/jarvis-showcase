@@ -1,0 +1,75 @@
+.calendar .cal-connect button { border: 0; background: none; padding: 0; cursor: pointer; color: var(--accent); font: inherit; text-decoration: underline; }
+.calendar .cal-error { margin: 0 0 8px; color: #ff8a7a; font-size: 13px; }
+.calendar .cal-error:empty { display: none; }
+
+
+/* The drum: the day printed on a roll that turns past a fixed "now" line */
+.calendar .drum {
+  position: relative; height: 200px; border-radius: 10px; overflow: hidden; perspective: 520px; cursor: ns-resize;
+  background: linear-gradient(180deg, #0c0d0f, #1d1f23 50%, #0c0d0f);
+  box-shadow: inset 0 3px 8px #000, inset 0 -3px 8px #000, 0 1px 0 rgb(255 255 255 / .07);
+}
+.calendar .drum::before { /* the cylinder's shading: darker towards top and bottom, a gloss band just above centre */
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / .78) 0%, rgb(0 0 0 / .3) 15%, rgb(0 0 0 / .04) 34%, transparent 44%, transparent 56%, rgb(0 0 0 / .04) 66%, rgb(0 0 0 / .3) 85%, rgb(0 0 0 / .78) 100%),
+    linear-gradient(180deg, transparent 33%, rgb(255 255 255 / .06) 41%, rgb(255 255 255 / .015) 47%, transparent 49%);
+}
+.calendar .drum::after { /* metal end-rails the roll turns between */
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / .55), transparent 5%, transparent 95%, rgb(0 0 0 / .55));
+}
+.calendar .strip { position: absolute; inset: 0; transform-style: preserve-3d; }
+.calendar .tk, .calendar .evt { position: absolute; left: 0; right: 0; top: 0; backface-visibility: hidden; will-change: transform; }
+.calendar .tk i { position: absolute; left: 50px; top: 50%; width: 9px; height: 1px; background: #3e4147; }
+.calendar .tk.major i { width: 18px; background: #6d7179; }
+.calendar .tk b { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font: 500 11px/1 var(--mono); color: #8d9199; }
+.calendar .tk.midnight b { color: #dfe2e7; font-weight: 700; font-size: 10.5px; letter-spacing: .04em; }
+.calendar .tk.midnight i { right: 8px; width: auto; background: linear-gradient(90deg, #6d7179, transparent); }
+.calendar .tk.midnight em { /* that day's all-day events, on its date marker */
+  position: absolute; left: 82px; right: 10px; top: 50%; transform: translateY(-50%); padding: 1px 8px; border-radius: 5px;
+  font: 11.5px/1.4 system-ui, sans-serif; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: #e3e5ea; background: #26282d; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 1px 0 #000;
+}
+.calendar .evt {
+  left: calc(82px + (100% - 92px) * var(--lane, 0) / var(--lanes, 1)); right: auto; width: calc((100% - 92px) / var(--lanes, 1) - 4px);
+  border-radius: 6px; padding: 4px 9px; overflow: hidden; font-size: 12.5px; line-height: 1.25; color: #e3e5ea; overflow-wrap: anywhere;
+  background: linear-gradient(#383b42, #272a2f); border-left: 3px solid #5a5e66; box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 1px 0 #000;
+}
+.calendar .evt small { display: block; font: 500 10.5px/1.2 var(--mono); color: #8d9199; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.calendar .evt small .loc { font-family: system-ui, "Segoe UI", sans-serif; }
+.calendar .evt.past { color: #a4a8b0; border-left-color: #4a4d54; }
+.calendar .evt.now { border-left-color: var(--accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 0 14px -4px var(--accent); }
+.calendar .evt.now small { color: var(--accent); }
+/* A focus block just created, until the calendar feed has it */
+.calendar .evt.pending { border: 1px dashed #e5835f; border-left: 3px dashed #e5835f; background: rgb(229 131 95 / .1); color: #f0c8b8; }
+
+/* Time blocking: dragging a task over the roll shows where the block would start */
+.calendar .drum.drag-over { box-shadow: inset 0 3px 8px #000, inset 0 -3px 8px #000, 0 0 0 1px rgb(229 131 95 / .5); }
+.calendar .drop-mark { display: none; position: absolute; left: 44px; right: 0; z-index: 4; border-top: 2px dashed #e5835f; box-shadow: 0 0 8px #e5835f; pointer-events: none; }
+.calendar .drum.drag-over .drop-mark { display: block; }
+.calendar .drop-mark span {
+  position: absolute; left: -44px; top: -10px; padding: 2px 5px; border-radius: 4px; font: 600 11px/14px var(--mono);
+  color: #e5835f; background: #0c0d0f; box-shadow: 0 0 0 1px rgb(229 131 95 / .5), 0 0 10px -2px #e5835f;
+}
+.calendar .block-slot:empty { display: none; }
+.calendar .block { margin-top: 12px; border-radius: 9px; padding: 10px 12px; background: #1a1b1f; border: 1px solid #34363c; border-left: 3px solid #e5835f; font-size: 12.5px; }
+.calendar .block .kind { font: 600 10px var(--mono); letter-spacing: .14em; color: #e5835f; margin-bottom: 6px; }
+.calendar .block .what b { color: #fff; font-weight: 600; }
+.calendar .block .line { display: flex; align-items: center; gap: 6px; margin: 6px 0 10px; }
+.calendar .block .when { flex: 1; font: 11px var(--mono); color: var(--muted); }
+.calendar .block .len { border: 1px solid #3a3d44; background: #1c1d21; color: var(--muted); border-radius: 6px; padding: 3px 7px; font: 600 10.5px var(--mono); cursor: pointer; }
+.calendar .block .len:hover { color: var(--ink); }
+.calendar .block .len:disabled { opacity: .4; cursor: default; }
+.calendar .block .go { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.calendar .block .btn { padding: 7px 12px; font-size: 11px; }
+.calendar .block .result { flex: 1; font: 600 10.5px var(--mono); letter-spacing: .04em; color: var(--accent); }
+.calendar .block .result.no { color: #ff8a7a; }
+.calendar .block .result.working { color: #e5835f; }
+
+.calendar .now-line { position: absolute; left: 44px; right: 0; top: 50%; z-index: 3; border-top: 1px solid var(--accent); box-shadow: 0 0 8px var(--accent); pointer-events: none; }
+.calendar .now-line span {
+  position: absolute; left: -44px; top: -9px; padding: 2px 5px; border-radius: 4px; font: 600 11px/14px var(--mono);
+  color: var(--accent); background: #0c0d0f; text-shadow: 0 0 6px var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 10px -2px var(--accent);
+}

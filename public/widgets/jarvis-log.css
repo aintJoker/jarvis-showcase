@@ -1,0 +1,15 @@
+.jarvis-log .talk-key { font: 600 10.5px var(--mono); letter-spacing: .08em; padding: 4px 7px; }
+.jarvis-log .pending { display: grid; gap: 7px; }
+.jarvis-log .pending:not(:empty) { margin: 12px 0 8px; }
+.jarvis-log .ask { padding: 9px 10px; border-radius: 8px; border: 1px solid #ffb52e; font-size: 13px; }
+.jarvis-log .ask .from { font: 600 9.5px var(--mono); letter-spacing: .12em; color: #ffb52e; margin-bottom: 4px; }
+.jarvis-log .ask .what { overflow-wrap: anywhere; }
+.jarvis-log .ask .go { display: flex; gap: 8px; margin-top: 8px; }
+.jarvis-log .entries { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 5px; }
+.jarvis-log .entries li { display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; color: var(--muted); min-width: 0; }
+.jarvis-log .src { flex: none; width: 48px; font: 600 9.5px var(--mono); letter-spacing: .08em; color: var(--faint); }
+.jarvis-log .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.jarvis-log li.no .txt { color: #ff6b5e; }
+.jarvis-log li.undone .txt { text-decoration: line-through; color: var(--faint); }
+.jarvis-log .undo { flex: none; border: 0; background: none; cursor: pointer; color: var(--accent); font: 600 10px var(--mono); letter-spacing: .08em; padding: 0; }
+.jarvis-log li.empty { color: var(--faint); }

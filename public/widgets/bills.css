@@ -1,0 +1,27 @@
+/* BILLS card (widgets/bills.js), from option A of drafts/routines-draft.html */
+.bills .list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.bills .bill { display: grid; grid-template-columns: 9px 1fr auto; gap: 4px 9px; align-items: center; padding: 8px 10px; border-radius: 8px; background: var(--well); box-shadow: inset 0 1px 3px #000; }
+.bills .bill.paid { opacity: .45; }
+.bills .bill.paid .payee { text-decoration: line-through; }
+.bills .dot { grid-row: span 2; width: 7px; height: 7px; border-radius: 50%; background: #3a3d44; }
+.bills .dot.late { background: #ff6b5e; box-shadow: 0 0 6px #ff6b5e; }
+.bills .dot.soon { background: #ffb52e; box-shadow: 0 0 6px #ffb52e; }
+.bills .dot.later { background: #38b6ff; box-shadow: 0 0 5px #38b6ff; }
+.bills .payee { font-size: 13.5px; overflow-wrap: anywhere; }
+.bills .amount { font: 600 13px var(--mono); text-align: right; }
+.bills .meta { font: 10.5px var(--mono); letter-spacing: .06em; color: var(--faint); }
+.bills .jump { color: #ffb52e; }
+.bills .acts { text-align: right; }
+.bills .mini { border: 0; background: none; cursor: pointer; color: var(--accent); font: 600 10px var(--mono); letter-spacing: .08em; padding: 0 0 0 8px; }
+.bills .none { font-size: 12.5px; color: var(--faint); padding: 4px 6px; }
+.bills .files:not(:empty) { margin-top: 12px; }
+.bills .label { font: 600 9.5px var(--mono); letter-spacing: .12em; color: var(--faint); margin-bottom: 4px; }
+.bills .file { display: flex; align-items: baseline; font-size: 12.5px; color: var(--muted); }
+.bills .file span { flex: 1; overflow-wrap: anywhere; }
+.bills .add[hidden] { display: none; }
+.bills .add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.bills .add input { min-width: 0; }
+.bills .add .btn, .bills .add .error { grid-column: span 2; }
+.bills .error:empty { display: none; }
+.bills .foot { display: flex; gap: 8px; margin: 12px 0 6px; }
+.bills .foot .btn { font-size: 11px; padding: 6px 10px; }

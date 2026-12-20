@@ -1,0 +1,63 @@
+/* The settings panel (core/settings.js) and the ⚙ that opens it, the last key on the rail */
+.rail-gear {
+  flex: none; height: 38px; border: 0; border-radius: 8px; cursor: pointer; background: #1d1f23; color: #a6aab2; font: 18px/1 system-ui, sans-serif;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 2px 3px #000; transition: color .15s;
+}
+.rail-gear:hover { color: var(--ink); }
+.rail-gear.on { color: var(--accent); text-shadow: 0 0 7px var(--accent); box-shadow: inset 0 2px 4px #000, inset 2px 0 0 var(--accent); }
+
+/* Over the cards, beside the rail. Under the window's buttons (.winbar), which it leaves room for inside the window */
+.settings-panel { position: fixed; inset: 0 50px 0 0; z-index: 1; display: flex; flex-direction: column; background: #15161a; outline: 0; }
+.settings-panel[hidden] { display: none; }
+:root.in-host .settings-panel { padding-top: 34px; }
+.set-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid #2a2c31; font: 600 11px var(--mono); letter-spacing: .16em; color: var(--ink); }
+.set-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 16px; scrollbar-width: thin; scrollbar-color: #3a3d44 transparent; }
+.set-sec { padding: 12px 0 13px; border-bottom: 1px solid #24262b; scroll-margin-top: 0; }
+.set-sec:last-child { border-bottom: 0; }
+.set-sec h3 { margin: 0 0 9px; font: 600 10px var(--mono); letter-spacing: .16em; color: var(--accent); }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; font-size: 13px; color: var(--ink); }
+.set-right { display: flex; align-items: center; gap: 8px; flex: none; }
+.set-sub { margin: 8px 0 5px; font: 600 9.5px var(--mono); letter-spacing: .12em; color: var(--faint); }
+.set-hint { margin: 3px 0 0; font: 11.5px/1.4 system-ui, sans-serif; color: var(--faint); }
+.set-error { color: #ff8a7a; }
+.set-state { font: 600 10.5px var(--mono); color: var(--accent); }
+.set-state.off { color: var(--faint); }
+.set-seg { display: flex; gap: 3px; padding: 3px; border-radius: 7px; background: #0e0f11; }
+.set-seg button { border: 0; border-radius: 5px; padding: 5px 8px; cursor: pointer; background: none; color: var(--faint); font: 600 9.5px var(--mono); letter-spacing: .06em; }
+.set-seg button.on { background: #2c2e34; color: var(--ink); }
+.set-switch { display: flex; align-items: center; gap: 6px; padding: 3px 9px 3px 7px; border-radius: 10px; cursor: pointer; border: 1px solid #3a3d44; background: #141518; color: var(--faint); font: 600 10px var(--mono); letter-spacing: .06em; }
+.set-switch::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #3a3c41; }
+.set-switch.on { color: var(--ink); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.set-switch.on::before { background: var(--accent); box-shadow: 0 0 5px var(--accent); }
+.set-switch:disabled { opacity: .5; cursor: default; }
+.set-mini { flex: none; border: 1px solid #3a3d44; background: #1c1d21; color: var(--ink); border-radius: 6px; padding: 5px 9px; cursor: pointer; font: 600 10px var(--mono); letter-spacing: .06em; }
+.set-mini:hover { border-color: #555962; }
+.set-mini.danger { color: #ff8a7a; border-color: #5a2a27; }
+.set-form { display: flex; gap: 6px; margin-top: 4px; }
+.set-form input { flex: 1; min-width: 0; padding: 7px 9px; font-size: 12.5px; }
+.set-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.set-chip { display: flex; align-items: center; gap: 5px; padding: 4px 9px 4px 7px; border-radius: 10px; cursor: pointer; border: 1px solid #3a3d44; background: #141518; color: var(--faint); font: 600 10px var(--mono); }
+.set-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #3a3c41; }
+.set-chip.on { color: var(--ink); }
+.set-chip.on::before { background: var(--accent); box-shadow: 0 0 5px var(--accent); }
+.set-chip.on.red::before { background: #ff5a4e; box-shadow: 0 0 5px #ff5a4e; }
+.set-usage { height: 5px; margin-top: 4px; border-radius: 3px; background: #24262a; overflow: hidden; }
+.set-usage i { display: block; height: 100%; background: var(--accent); }
+.set-usage.low i { background: #ffb52e; }
+.set-acts { display: flex; gap: 6px; margin-top: 5px; }
+.set-keys { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 12.5px; color: var(--muted); }
+.set-keys dt { font: 11px var(--mono); color: var(--ink); white-space: nowrap; }
+.set-keys dd { margin: 0; }
+
+/* The hidden PRIVATE section (double-click SETTINGS): amber, so it's plain to you when it's open */
+.set-title { user-select: none; } /* a double-click would otherwise select the word */
+.set-private { --accent: #ffb52e; }
+.set-private h3 { display: flex; align-items: center; justify-content: space-between; }
+.set-private-box { margin: 4px -8px 0; padding: 2px 8px 8px; border-radius: 8px; background: #191714; box-shadow: inset 0 0 0 1px #3a2f1a; }
+.set-private-box > div { scroll-margin-top: 8px; }
+
+/* Settings → PHONE: the one-time pairing code, big enough to read across the room */
+.set-code {
+  margin: 6px 0; padding: 12px; border-radius: 9px; text-align: center; font: 600 26px var(--mono); letter-spacing: .25em;
+  color: var(--accent); background: var(--well); box-shadow: inset 0 2px 5px #000; text-shadow: 0 0 10px color-mix(in srgb, var(--accent), transparent 50%);
+}

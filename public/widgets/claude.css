@@ -1,0 +1,92 @@
+.claude { --claude: #e5835f; --danger: #ff5a4e; } /* Claude's own orange, so its answers stand apart from the green LEDs; red only for deleting */
+.claude .h-actions button { font: 600 10.5px var(--mono); letter-spacing: .08em; padding: 4px 7px; }
+.claude .lamp { font: 600 9px var(--mono); letter-spacing: .08em; color: #ffb52e; margin-right: 6px; cursor: help; }
+
+/* The conversation */
+.claude .log { max-height: 340px; min-height: 64px; overflow-y: auto; padding: 12px; display: grid; gap: 12px; align-content: start; scrollbar-width: thin; scrollbar-color: #3a3d44 transparent; }
+.claude .empty { color: #5f636b; font-size: 13px; text-align: center; padding: 8px 0; }
+.claude .msg { font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; }
+.claude .msg.you { justify-self: end; max-width: 85%; padding: 7px 11px; border-radius: 10px 10px 2px 10px; background: #2a2c31; color: var(--ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); white-space: pre-wrap; }
+.claude .msg.bot { color: #e3e5ea; }
+.claude .msg.bot .who { display: block; font: 600 10px var(--mono); letter-spacing: .14em; color: var(--claude); margin-bottom: 3px; }
+.claude .md p { margin: 0 0 6px; }
+.claude .md p.h { font-weight: 600; color: #fff; margin-top: 4px; }
+.claude .md ul, .claude .md ol { margin: 4px 0 6px; padding-left: 20px; }
+.claude .md li { margin: 2px 0; }
+.claude .md b { color: #fff; }
+.claude .md blockquote { margin: 4px 0 8px; padding: 6px 10px; border-left: 2px solid #4a4d54; background: #1a1b1f; border-radius: 0 6px 6px 0; color: #c3c6cc; }
+.claude .md blockquote p:last-child { margin-bottom: 0; }
+.claude .md a { color: var(--accent); }
+.claude .md code { font: 12px var(--mono); background: #1f2024; padding: 1px 4px; border-radius: 4px; }
+.claude .md pre { margin: 4px 0 8px; padding: 8px 10px; border-radius: 6px; background: #1a1b1f; overflow-x: auto; }
+.claude .md pre code { background: none; padding: 0; }
+.claude .msg .error { margin: 4px 0 0; font-size: 12.5px; color: #ff8a7a; }
+.claude .cursor { display: inline-block; width: 7px; height: 14px; margin-left: 2px; vertical-align: -2px; background: var(--claude); box-shadow: 0 0 6px var(--claude); animation: claude-blink 1s steps(2) infinite; }
+@keyframes claude-blink { 50% { opacity: 0; } }
+.claude .thinking { font: 10.5px var(--mono); letter-spacing: .1em; color: var(--claude); }
+.claude .thinking::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 7px; background: var(--claude); box-shadow: 0 0 6px var(--claude); animation: claude-blink .8s steps(2) infinite; }
+/* Each look-up in a connector, and each music command */
+.claude .step { display: block; font: 10.5px var(--mono); letter-spacing: .04em; color: var(--faint); margin: 1px 0; }
+.claude .step::before { content: "⌕ "; color: var(--claude); }
+.claude .step.denied { color: #ff8a7a; }
+.claude .step.did::before { content: "♪ "; color: #1ed760; }
+.claude .step.did.failed { color: #ff8a7a; }
+
+/* Things to do with an answer */
+.claude .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.claude .act { border: 1px solid #3a3d44; background: #1c1d21; color: var(--muted); border-radius: 6px; padding: 4px 9px; font: 600 10.5px var(--mono); letter-spacing: .05em; cursor: pointer; }
+.claude .act:hover { color: var(--ink); border-color: #5a5e67; }
+.claude .act:disabled { opacity: .5; cursor: default; }
+.claude .act.main { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.claude .act.main.no-task { color: var(--faint); border-color: #3a3d44; cursor: default; } /* no active task: says "pick a task first" */
+.claude .act.done { color: var(--accent); border-color: transparent; background: none; cursor: default; }
+
+/* An event or email Claude has prepared: nothing happens until the green key */
+.claude .action { margin: 8px 0 4px; border-radius: 9px; padding: 10px 12px; background: #1a1b1f; border: 1px solid #34363c; border-left: 3px solid var(--claude); }
+.claude .action .kind { font: 600 10px var(--mono); letter-spacing: .14em; color: var(--claude); margin-bottom: 6px; }
+.claude .action dl { display: grid; grid-template-columns: 58px 1fr; gap: 3px 8px; margin: 0 0 10px; font-size: 12.5px; }
+.claude .action dt { font: 10.5px/1.7 var(--mono); color: var(--faint); letter-spacing: .05em; }
+.claude .action dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.claude .action dd.body { white-space: pre-wrap; color: #c3c6cc; max-height: 160px; overflow: auto; scrollbar-width: thin; scrollbar-color: #3a3d44 transparent; }
+.claude .action .go { display: flex; gap: 8px; flex-wrap: wrap; }
+.claude .action .btn { padding: 7px 12px; font-size: 11px; }
+.claude .action .btn:disabled { opacity: .5; cursor: default; }
+.claude .action .result { font: 600 10.5px var(--mono); letter-spacing: .04em; color: var(--accent); }
+.claude .action .result.no { color: var(--faint); }
+.claude .action .result.working { color: var(--claude); }
+.claude .action.settled { border-left-color: #3a3c41; }
+/* Deleting an event: red box and key, so it never looks like a Create */
+.claude .action.delete { border-left-color: var(--danger); }
+.claude .action.delete .kind, .claude .action .result.gone { color: var(--danger); }
+.claude .action .warn { font: 10.5px/1.5 var(--mono); color: var(--faint); letter-spacing: .03em; margin: -4px 0 10px; }
+.claude .action .btn.danger { --accent: var(--danger); color: #2a0503; }
+
+/* Quick prompts and the input */
+.claude .quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px; }
+.claude .quick:empty { display: none; }
+.claude .quick .btn { padding: 7px 11px; font-size: 11px; letter-spacing: .06em; text-transform: none; }
+.claude .ask { display: flex; gap: 10px; align-items: flex-end; margin-top: 12px; }
+.claude .ask textarea {
+  flex: 1; min-width: 0; resize: none; border: 0; border-radius: 9px; padding: 10px 12px; font: 13.5px/1.4 system-ui, sans-serif; color: var(--ink);
+  min-height: 40px; max-height: 120px; field-sizing: content;
+  background: var(--well); box-shadow: inset 0 2px 5px rgb(0 0 0 / .7), inset 0 -1px 0 rgb(255 255 255 / .05);
+}
+.claude .ask textarea:focus { outline: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); }
+.claude .ask textarea::placeholder { color: #5f636b; }
+.claude .ask .btn { padding: 11px 16px; }
+.claude .ask .btn.stop { --accent: #ff8a7a; }
+
+/* ⌕ RECALL (claude-recall.js): search memory as you type, hits under the chat */
+.claude .recall { flex: none; align-self: stretch; border: 1px solid #3a3d44; background: #1c1d21; color: var(--faint); border-radius: 7px; padding: 0 8px; font: 600 10px var(--mono); letter-spacing: .06em; cursor: pointer; }
+.claude .recall:hover { color: var(--ink); }
+.claude .recall.on { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); }
+.claude .recall-hits { margin-top: 10px; padding: 8px 10px; max-height: 260px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3a3d44 transparent; }
+.claude .recall-hits .day { font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); margin: 8px 0 4px; }
+.claude .recall-hits .day:first-child { margin-top: 2px; }
+.claude .recall-hits .hit { display: grid; grid-template-columns: 46px 1fr; gap: 8px; padding: 5px 0; border-top: 1px solid #1f2024; font-size: 12.5px; line-height: 1.4; }
+.claude .recall-hits .day + .hit { border-top: 0; }
+.claude .recall-hits .k { font: 600 9px/1.9 var(--mono); letter-spacing: .06em; color: var(--k); }
+.claude .recall-hits .t { color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.claude .recall-hits .s { display: block; color: #9a9ea6; font-size: 12px; }
+.claude .recall-hits mark { background: none; color: #fff; box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--accent) 70%, transparent); }
+.claude .recall-hits .none { color: #5f636b; font-size: 12.5px; text-align: center; padding: 8px 0; }

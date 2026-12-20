@@ -1,0 +1,11 @@
+/* DAILY (widgets/daily.js): the same page shape as the phone's (public/phone/daily.js), in the dashboard's metal */
+.daily .paper { display: grid; gap: 8px; }
+.daily .ph-dsec { padding: 10px 12px; }
+.daily .ph-dlbl { font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); margin-bottom: 4px; }
+.daily .ph-dtext { margin: 0; font-size: 13.5px; color: var(--muted); }
+.daily .ph-dbig { margin: 0 0 2px; font-size: 16px; color: var(--ink); }
+.daily .ph-dlist { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.daily .ph-dscore { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 10px; }
+.daily .ph-dscore b { display: block; font: 600 18px var(--mono); color: var(--ink); }
+.daily .ph-dscore span { font: 600 9px var(--mono); letter-spacing: .1em; color: var(--faint); }
+.daily .codeword .ph-dbig { font: 600 16px var(--mono); letter-spacing: .12em; color: #ffb52e; }

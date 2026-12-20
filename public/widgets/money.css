@@ -1,0 +1,29 @@
+/* MONEY card (widgets/money.js), from tab 2 of drafts/jarvis-next-draft.html */
+.money .total { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; }
+.money .total b { font: 600 22px var(--mono); color: var(--ink); }
+.money .total span { font: 10.5px var(--mono); color: var(--faint); letter-spacing: .06em; }
+.money .strip { display: grid; grid-template-columns: repeat(31, 1fr); gap: 2px; margin: 10px 0 4px; }
+.money .strip i { height: 14px; border-radius: 2px; background: #24262b; }
+.money .strip i.charge { background: #ffb52e; box-shadow: 0 0 5px #ffb52e; }
+.money .strip i.pay { background: var(--accent); box-shadow: 0 0 5px var(--accent); }
+.money .strip-note { font: 9.5px var(--mono); letter-spacing: .06em; color: var(--faint); margin-bottom: 10px; }
+.money .strip-note b { color: var(--accent); font-weight: 600; }
+.money .strip-note em { color: #ffb52e; font-style: normal; }
+.money .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.money .rows li { display: flex; flex-wrap: wrap; gap: 6px 9px; align-items: baseline; padding: 7px 10px; border-radius: 8px; background: var(--well); box-shadow: inset 0 1px 3px #000; font-size: 13px; }
+.money .rows li.done { opacity: .45; text-decoration: line-through; }
+.money .rows li.done .mini { margin-left: auto; color: var(--faint); text-decoration: none; font-size: 13px; }
+.money .name { overflow-wrap: anywhere; }
+.money .r { margin-left: auto; font: 600 10px var(--mono); letter-spacing: .06em; color: var(--accent); white-space: nowrap; }
+.money .r.warn { color: #ffb52e; }
+.money .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; align-self: center; background: #38b6ff; box-shadow: 0 0 5px #38b6ff; }
+.money .dot.soon { background: #ffb52e; box-shadow: 0 0 6px #ffb52e; }
+.money .sub { cursor: pointer; }
+.money .sub .more { display: none; width: 100%; font: 10.5px var(--mono); color: var(--faint); padding-left: 16px; }
+.money .sub.open .more { display: block; }
+.money .tag { font: 600 8.5px var(--mono); letter-spacing: .08em; color: var(--faint); border: 1px solid #3a3d44; border-radius: 4px; padding: 0 4px; }
+.money .label { font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); margin: 14px 0 6px; }
+.money .mini { border: 0; background: none; cursor: pointer; color: var(--accent); font: 600 10px var(--mono); letter-spacing: .08em; padding: 0; }
+.money .none { font-size: 12.5px; color: var(--faint); padding: 4px 6px; }
+.money .foot { display: flex; gap: 8px; margin: 12px 0 6px; }
+.money .foot .btn { font-size: 11px; padding: 6px 10px; }

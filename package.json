@@ -1,0 +1,15 @@
+{
+  "name": "jarvis-dashboard",
+  "version": "3.0.0",
+  "description": "Jarvis Dashboard: a personal assistant sidebar with Jarvis Core, tasks, notes, calendar, quick links, Spotify, Claude plan limits and a Claude assistant. Launch it with the 'Jarvis Dashboard' shortcut (runs host/FocusTimer.ps1).",
+  "private": true,
+  "scripts": {
+    "serve": "node server.js",
+    "icon": "node build/make-icon.js",
+    "test": "node --test \"test/*.test.mjs\"",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-exclude=\"test/**\" --test-coverage-exclude=\"node_modules/**\" \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "ical.js": "^2.2.1"
+  }
+}

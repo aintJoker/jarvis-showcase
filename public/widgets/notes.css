@@ -1,0 +1,12 @@
+.notes .pad {
+  display: block; width: 100%; min-height: 110px; height: 130px; resize: vertical; border: 0; border-radius: 9px; padding: 10px 12px;
+  font: 13.5px/22px system-ui, "Segoe UI", sans-serif; color: var(--ink); caret-color: var(--accent);
+  /* faint ruled lines that scroll with the text */
+  background: repeating-linear-gradient(180deg, transparent 0 21px, rgb(255 255 255 / .035) 21px 22px) 0 10px / 100% 22px local, var(--well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / .7), inset 0 -1px 0 rgb(255 255 255 / .05);
+}
+.notes .pad:focus { outline: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+.notes .pad::placeholder { color: #5f636b; }
+.notes .saved { transition: color .3s, text-shadow .3s; }
+.notes .saved.flash { color: var(--accent); text-shadow: 0 0 6px var(--accent); }
+.notes .chars { font: 10.5px var(--mono); color: #5f636b; text-align: right; margin-top: 6px; }

@@ -1,0 +1,28 @@
+/* A slim metal strip rather than a full card; rolls up (height → 0) when Spotify isn't running */
+.card.now-playing {
+  display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 6px 0 12px; border-radius: 10px; overflow: hidden;
+  transition: height .45s var(--fold), margin .45s var(--fold), opacity .3s, border-width .45s;
+}
+.card.now-playing.gone { height: 0; margin-bottom: -14px; opacity: 0; border-width: 0; pointer-events: none; }
+/* LED equaliser: four bars bouncing while it plays, resting low and dim when paused */
+.now-playing .eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; width: 18px; flex: none; }
+.now-playing .eq i { width: 3px; height: 100%; border-radius: 1px; background: #1ed760; box-shadow: 0 0 5px #1ed760; transform-origin: bottom; animation: np-eq .9s ease-in-out infinite alternate; }
+.now-playing .eq i:nth-child(2) { animation-duration: .7s; animation-delay: -.3s; }
+.now-playing .eq i:nth-child(3) { animation-duration: 1.1s; animation-delay: -.6s; }
+.now-playing .eq i:nth-child(4) { animation-duration: .8s; animation-delay: -.2s; }
+@keyframes np-eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+.now-playing.paused .eq i { animation-play-state: paused; transform: scaleY(.2); opacity: .45; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .now-playing .eq i { animation: none; transform: scaleY(.6); } }
+.now-playing .song { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: #eef0f3; }
+.now-playing .song i { font-style: normal; color: var(--faint); }
+.now-playing.paused .song { color: var(--muted); }
+.now-playing .keys { display: flex; gap: 2px; flex: none; }
+.now-playing .keys button {
+  width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: var(--faint); cursor: pointer; font-size: 12px;
+  display: grid; place-items: center;
+}
+.now-playing .keys button:hover { background: var(--well); color: var(--ink); box-shadow: inset 0 1px 3px #000; }
+/* Thin progress line along the bottom edge */
+.now-playing .prog { position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 1px; background: rgb(0 0 0 / .45); overflow: hidden; }
+.now-playing .prog b { display: block; height: 100%; width: 0; background: #1ed760; box-shadow: 0 0 4px #1ed760; transition: width 1s linear; }
+.now-playing.paused .prog b { background: #4a4d54; box-shadow: none; }

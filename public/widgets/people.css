@@ -1,0 +1,22 @@
+/* PEOPLE card (widgets/people.js), from drafts/jarvis-next-draft.html */
+.people .list { display: grid; gap: 6px; margin-top: 12px; }
+.people .person { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 10px; border-radius: 8px; background: var(--well); box-shadow: inset 0 1px 3px #000; }
+.people .person.soon { box-shadow: inset 3px 0 0 #ffb52e, inset 0 1px 3px #000; }
+.people .who { font-size: 13.5px; min-width: 0; overflow-wrap: anywhere; }
+.people .close { letter-spacing: 1px; color: #e5835f; font-size: 9px; margin-left: 6px; vertical-align: 1px; }
+.people .when { font: 600 10.5px var(--mono); color: var(--muted); text-align: right; }
+.people .soon .when { color: #ffb52e; }
+.people .idea { grid-column: 1 / -1; font-size: 12px; color: var(--faint); overflow-wrap: anywhere; }
+.people .acts, .people .idea-form { grid-column: 1 / -1; text-align: right; }
+.people .idea-form input { width: 100%; padding: 6px 8px; font-size: 12.5px; }
+.people .mini-btn { border: 0; background: none; cursor: pointer; color: var(--accent); font: 600 10px var(--mono); letter-spacing: .08em; padding: 0 0 0 10px; white-space: nowrap; }
+.people .mini-btn.amber { color: #ffb52e; }
+.people .mini-btn.done, .people .mini-btn.del { color: var(--faint); cursor: default; }
+.people .mini-btn.del { cursor: pointer; font-size: 13px; }
+.people .mini-btn.del:hover { color: var(--ink); }
+.people .add-person { display: grid; grid-template-columns: 1fr 64px auto auto; gap: 6px; margin-top: 10px; align-items: center; }
+.people .add-person input { min-width: 0; padding: 8px 10px; font-size: 13px; }
+.people .add-person .error { grid-column: 1 / -1; margin: 0; }
+.people .add-person .error:empty { display: none; }
+.people .none { font-size: 12.5px; color: var(--faint); margin: 0; padding: 4px 6px; }
+.people .next { font: 600 10px var(--mono); letter-spacing: .08em; color: #ffb52e; }

@@ -1,0 +1,280 @@
+/* The phone page, on top of the dashboard's base.css ("Instrument"). Laid out for an iPhone held upright:
+   the notch and home bar areas come from env(safe-area-inset-*), since the page runs full-screen from the icon. */
+html, body { overflow: visible; } /* base.css locks the desktop window; the phone page scrolls */
+body {
+  display: block; padding: 0;
+  padding-bottom: calc(86px + env(safe-area-inset-bottom)); /* room for the bar */
+  -webkit-text-size-adjust: 100%;
+}
+[hidden] { display: none !important; }
+main { max-width: 520px; margin: 0 auto; padding: 0 14px; gap: 12px; }
+.card { padding: 14px; }
+h2 { margin-bottom: 10px; }
+
+.ph-top {
+  position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+  padding: calc(env(safe-area-inset-top) + 10px) 18px 10px; background: rgb(20 21 24 / .9);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.ph-day { font: 600 11px var(--mono); letter-spacing: .16em; color: var(--accent); }
+.ph-lamp { font: 600 9.5px var(--mono); letter-spacing: .12em; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.ph-lamp::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3a3c41; }
+.ph-lamp.on::before { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.ph-lamp.bad { color: #ffb52e; }
+.ph-lamp.bad::before { background: #ffb52e; box-shadow: 0 0 6px #ffb52e; }
+
+.ph-hello { padding: 6px 4px 0; }
+.ph-hello p { margin: 0; font-size: 18px; }
+.ph-hello .ph-sub, .ph-sub { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+
+.ph-row { display: flex; align-items: center; gap: 10px; padding: 10px; }
+.ph-row + .ph-row { border-top: 1px solid rgb(255 255 255 / .05); }
+.ph-t { font: 12px var(--mono); color: var(--faint); width: 48px; flex: none; }
+.ph-x { flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+.ph-x small { display: block; color: var(--faint); font-size: 12.5px; }
+.ph-row.past .ph-x { color: var(--faint); }
+.ph-row.now .ph-t { color: var(--accent); }
+.ph-empty { padding: 12px; color: var(--faint); font-size: 13.5px; }
+.ph-dayhead { padding: 8px 10px 2px; font: 600 9.5px var(--mono); letter-spacing: .16em; color: var(--muted); }
+
+.ph-text { font-size: 14.5px; color: var(--muted); margin: 0 0 12px; }
+.ph-text b { color: var(--ink); }
+.ph-warn { color: #ffb52e; }
+.ph-err { color: #ff6b5e; margin: 10px 0 0; }
+.ph-form { display: grid; gap: 8px; }
+.ph-label { font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); margin-top: 4px; }
+.ph-input {
+  border: 0; border-radius: 10px; padding: 12px 14px; font: 16px system-ui, -apple-system, sans-serif; /* 16 px: iOS zooms in on smaller */
+  color: var(--ink); background: var(--well); box-shadow: inset 0 2px 5px #000; min-width: 0;
+}
+.ph-code { font: 600 22px var(--mono); letter-spacing: .2em; text-transform: uppercase; text-align: center; }
+.ph-form .btn { margin-top: 12px; }
+
+.ph-foot { text-align: center; font: 10px var(--mono); letter-spacing: .1em; color: var(--faint); margin: 6px 0 0; }
+.ph-link { border: 0; background: none; color: var(--faint); font: inherit; text-decoration: underline; cursor: pointer; padding: 6px; }
+
+.ph-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: 8px; align-items: center;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgb(10 11 13 / .9); border-top: 1px solid #000;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.ph-bar .ph-input { flex: 1; border-radius: 22px; opacity: .6; }
+.ph-mic { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; background: #2c2e34; color: var(--faint); font-size: 17px; transition: background .15s, box-shadow .15s; }
+/* once there's text the mic becomes a green send key, so a phone doesn't need the keyboard's Enter */
+.ph-mic.send { background: var(--accent); color: #04210f; font: 700 19px system-ui, sans-serif; box-shadow: 0 0 12px -3px var(--accent); cursor: pointer; }
+.ph-mic.send:active { transform: translateY(1px); }
+
+/* ---- step 2: ticks, swipe to delete, the bin, the toast (drafts/phone-step2-draft.html, option A) ---- */
+.ph-bar .ph-input { opacity: 1; }
+.ph-tick {
+  width: 32px; height: 32px; flex: none; border-radius: 9px; border: 0; cursor: pointer; color: #04210f; font: 700 15px system-ui, sans-serif;
+  background: #1c1d21; box-shadow: inset 0 2px 4px #000;
+}
+.ph-tick.on { background: var(--accent); box-shadow: 0 0 10px -2px var(--accent); }
+.ph-tick.on::after { content: "✓"; }
+.ph-row.done .ph-x { color: var(--faint); text-decoration: line-through; }
+.ph-taken { color: var(--accent) !important; }
+.ph-swipe { position: relative; overflow: hidden; }
+.ph-swipe + .ph-swipe { border-top: 1px solid rgb(255 255 255 / .05); }
+.ph-swipe .ph-row { position: relative; background: var(--well); touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: transform .2s; }
+.ph-swipe .ph-row + .ph-row { border: 0; }
+.ph-behind { position: absolute; inset: 0 0 0 auto; width: 110px; border: 0; cursor: pointer; font: 600 10.5px var(--mono); letter-spacing: .1em; color: #fff; background: #c42b1c; }
+#tasks .well { overflow: hidden; } /* the rounded corners also cut the red DELETE behind the first and last rows */
+.ph-drain { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; animation: ph-drain linear forwards; }
+@keyframes ph-drain { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ph-binlink { display: block; margin: 6px 0 0; font: 600 9.5px var(--mono); letter-spacing: .12em; }
+#bin .well { margin-top: 6px; }
+/* Your minute + the scroll check */
+.ph-mtext { font-size: 15px; line-height: 1.4; margin: 2px 2px 10px; color: var(--ink); overflow-wrap: anywhere; }
+.ph-manswer { font-size: 13px; line-height: 1.45; margin: 0 2px 8px; padding: 10px 12px; border-radius: 8px; background: var(--well); color: var(--muted); overflow-wrap: anywhere; }
+.ph-mkeys { display: flex; gap: 8px; }
+.ph-streak { margin: -4px 2px 10px; font: 600 10px var(--mono); letter-spacing: .1em; color: #ffb52e; }
+.ph-mkeys .btn { flex: 1; padding: 11px 6px; font-size: 11px; }
+.ph-urge { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #25272c; }
+.ph-urge .btn { padding: 9px 12px; font-size: 10.5px; }
+.ph-urge .btn[hidden] { display: none; }
+.ph-hint { font-size: 11.5px; margin: 8px 2px 0; color: var(--faint); }
+.ph-toast {
+  position: fixed; left: 14px; right: 14px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 6; max-width: 520px; margin: 0 auto;
+  display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; font-size: 14px;
+  background: #2c2e34; box-shadow: 0 10px 24px -6px #000, inset 0 1px 0 rgb(255 255 255 / .1);
+  opacity: 0; transform: translateY(10px); transition: opacity .2s, transform .2s; pointer-events: none;
+}
+.ph-toast.show { opacity: 1; transform: none; pointer-events: auto; }
+.ph-toast span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ph-toast button { border: 0; background: none; color: var(--accent); font: 600 11.5px var(--mono); letter-spacing: .1em; cursor: pointer; padding: 6px; }
+
+/* No double-tap zoom anywhere (iOS honours touch-action: manipulation): a double tap is for the TASKS knock */
+html, body, button, input { touch-action: manipulation; }
+h2 { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* The secret shelf: double-tap TASKS, like the PC (widgets/tasks.js), amber, locks itself */
+.ph-shelf { --accent: #ffb52e; margin: 0 0 10px; padding: 8px; border-radius: 10px; background: #191714; box-shadow: inset 0 0 0 1px #3a2f1a; }
+.ph-shelf-head { display: flex; justify-content: space-between; align-items: center; margin: 0 2px 6px; font: 600 9.5px var(--mono); letter-spacing: .14em; color: #ffb52e; }
+.ph-shelf-head button { border: 1px solid #3a2f1a; background: #1c1d21; color: var(--ink); border-radius: 6px; padding: 6px 10px; font: 600 10px var(--mono); letter-spacing: .08em; cursor: pointer; }
+.ph-shelf .well { background: #131210; }
+.ph-shelf .ph-tick.on { background: #ffb52e; box-shadow: 0 0 10px -2px #ffb52e; }
+
+/* Step 2b: the bar's guess can be fixed from the toast (TASK / SHOP / NOTE), and it learns the word */
+.ph-alts { display: flex; gap: 4px; flex: none; }
+.ph-alts:empty { display: none; }
+.ph-alts button { border: 1px solid #3a3d44; background: #1c1d21; color: var(--ink) !important; border-radius: 6px; padding: 6px 8px !important; font: 600 10px var(--mono) !important; letter-spacing: .06em; }
+#shop .well { overflow: hidden; }
+
+/* ---- the workout (option A of drafts/phone-workout-draft.html): today's moves, each opening a card that slides up ---- */
+.ph-wsub { font-size: 13px; color: var(--muted); margin: 0 2px 10px; }
+.ph-part { font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); padding: 10px 10px 2px; }
+.ph-part small { font: 13px system-ui, -apple-system, sans-serif; letter-spacing: 0; color: var(--muted); display: block; margin-top: 3px; }
+.ph-move { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.ph-move + .ph-move, .ph-part + .ph-move { border-top: 1px solid rgb(255 255 255 / .05); }
+.ph-move svg { width: 56px; height: 42px; flex: none; }
+.ph-move .ph-x small { color: var(--muted); }
+/* The "open" arrow: a small keycap with an LED chevron, like the rest of the Instrument look */
+.ph-arrow {
+  width: 30px; height: 30px; flex: none; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(180deg, #4a4e56, #2c2f35); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 2px 0 #1b1d21, 0 4px 6px -2px #000;
+}
+.ph-arrow::after { content: ""; width: 7px; height: 7px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: translateX(-1px) rotate(45deg); filter: drop-shadow(0 0 3px var(--accent)); }
+.ph-move:active .ph-arrow { transform: translateY(2px); box-shadow: inset 0 1px 3px #000; }
+.ph-bad { font-size: 12.5px; color: var(--muted); margin: 10px 2px 0; }
+.ph-bad b { color: #ffb52e; font-weight: 600; }
+
+.ph-dim { position: fixed; inset: 0; z-index: 8; background: rgb(0 0 0 / .55); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.ph-dim.on { opacity: 1; pointer-events: auto; }
+.ph-sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; max-height: 88vh; overflow-y: auto; max-width: 560px; margin: 0 auto;
+  border-radius: 22px 22px 0 0; padding: 10px 18px calc(24px + env(safe-area-inset-bottom)); background: #1b1c20; box-shadow: 0 -10px 30px #000;
+  transform: translateY(105%); transition: transform .35s var(--fold); overscroll-behavior: contain;
+}
+.ph-sheet.open { transform: none; }
+.ph-grab { width: 40px; height: 5px; border-radius: 3px; background: #4a4d55; margin: 0 auto 12px; }
+.ph-fig { display: block; width: 100%; height: 190px; background: var(--well); border-radius: 12px; box-shadow: inset 0 2px 6px #000; }
+.ph-views { display: flex; gap: 4px; margin-bottom: 8px; }
+.ph-views button { border: 0; border-radius: 12px; padding: 6px 13px; background: #2c2e34; color: var(--muted); font: 600 9.5px var(--mono); letter-spacing: .12em; cursor: pointer; }
+.ph-views button.on { background: var(--accent); color: #04210f; }
+.ph-viewnote { font-size: 12.5px; color: var(--accent); margin: 6px 2px 0; min-height: 1em; }
+.ph-sheet h3 { margin: 14px 0 2px; font-size: 21px; }
+.ph-today { font: 600 11px var(--mono); letter-spacing: .1em; color: var(--accent); }
+.ph-lbl { font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); margin: 16px 0 6px; }
+.ph-sheet ol { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; }
+.ph-sheet p.ph-body { margin: 0; font-size: 15px; line-height: 1.5; }
+.ph-sheet p.ph-easy { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.ph-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 20px; }
+.ph-nav .btn { padding: 11px 14px; font-size: 11.5px; }
+.ph-nav .btn:disabled { opacity: .35; }
+
+/* Workout buttons: Done / Bad day / Skip and Energy 1–5, sent as the same reply mail as the morning mail's buttons */
+.ph-answer { margin-top: 14px; }
+.ph-answer .ph-abtns { display: flex; gap: 8px; }
+.ph-answer .ph-abtns .btn { flex: 1; padding: 11px 6px; font-size: 11px; }
+.ph-answer .ph-abtns .btn.chosen { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ph-energy { display: flex; align-items: center; gap: 6px; margin-top: 14px; font: 600 9.5px var(--mono); letter-spacing: .12em; color: var(--faint); }
+.ph-energy span { margin-right: auto; }
+.ph-energy.first { margin: 0 0 14px; } /* energy is picked first, then Done sends both */
+.ph-energy button { width: 36px; height: 34px; border: 0; border-radius: 9px; background: var(--well); color: var(--muted); box-shadow: inset 0 2px 4px #000; font: 600 13px var(--mono); cursor: pointer; }
+.ph-energy button.on { background: var(--accent); color: #04210f; box-shadow: 0 0 10px -2px var(--accent); }
+.ph-astate { font-size: 12.5px; color: var(--muted); margin: 10px 2px 0; }
+.ph-astate.ok { color: var(--accent); }
+.ph-astate.bad { color: #ffb52e; }
+.ph-astate button { border: 0; background: none; color: var(--accent); font: 600 11px var(--mono); letter-spacing: .1em; cursor: pointer; padding: 4px 6px; }
+
+/* ---- the reps session screen (reps.js, option A · RING of drafts/reps-reminder-draft.html) ---- */
+.ph-reps {
+  position: fixed; inset: 0; z-index: 20; overflow-y: auto; display: flex; align-items: center; justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 16px);
+  background: radial-gradient(120% 70% at 50% 0%, #2a2c31, #141518 70%) #141518;
+}
+body.ph-reps-open { overflow: hidden; }
+.ph-ring-card { width: 100%; max-width: 440px; }
+.ph-ring-wrap { position: relative; width: min(240px, 70vw); margin: 6px auto 14px; }
+.ph-ring { width: 100%; display: block; transform: rotate(-90deg); }
+.ph-ring-track { fill: none; stroke: var(--well); stroke-width: 12; }
+.ph-ring-fill { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 528; filter: drop-shadow(0 0 6px var(--accent)); transition: stroke .3s; }
+.ph-ring-card.relax .ph-ring-fill { stroke: #38b6ff; filter: drop-shadow(0 0 6px #38b6ff); }
+.ph-ring-mid { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ph-ring-phase { font: 600 13px var(--mono); letter-spacing: .2em; color: var(--accent); }
+.ph-ring-card.relax .ph-ring-phase { color: #38b6ff; }
+.ph-ring-sec { font: 300 48px/1.1 var(--mono); }
+.ph-ring-keys { display: flex; gap: 10px; justify-content: center; }
+.ph-ring-keys .btn { min-width: 110px; }
+.ph-ring-note { text-align: center; margin-top: 12px; }
+
+/* shopping mode: only the list, big rows (drafts/phone-more-draft.html, A) */
+body.ph-store #today > :not(#shopCard) { display: none; }
+body.ph-store .ph-row { min-height: 60px; font-size: 19px; }
+body.ph-store .ph-tick { transform: scale(1.3); }
+.ph-due { padding: 10px 12px; margin-bottom: 8px; border-left: 3px solid #ffb52e; }
+.ph-mkeys a.btn { text-decoration: none; text-align: center; }
+.ph-big { font: 600 18px var(--mono); margin: 4px 0; }
+
+/* The Nag card (nags.js) and the Daily / Week card (daily.js) */
+.ph-nagcard { --accent: #ffb52e; }
+.ph-nag { padding: 12px; border-left: 3px solid #ffb52e; }
+.ph-nag + .ph-nag { margin-top: 8px; }
+.ph-nag .ph-sub { margin: 0; }
+.ph-nagname { margin: 4px 0 2px; font-size: 19px; color: var(--ink); overflow-wrap: anywhere; }
+.ph-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.ph-chips button { border: 1px solid #3a3d44; background: none; color: var(--muted); border-radius: 16px; padding: 8px 12px; font: 14px system-ui, -apple-system, sans-serif; }
+.ph-daily { display: grid; gap: 8px; }
+.ph-dsec { padding: 10px 12px; }
+.ph-dlbl { font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); margin-bottom: 4px; }
+.ph-dtext { margin: 0; font-size: 14.5px; color: var(--muted); }
+.ph-dbig { margin: 0 0 2px; font-size: 18px; color: var(--ink); }
+.ph-dlist { margin: 4px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
+.ph-dscore { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 10px; }
+.ph-dscore b { display: block; font: 600 20px var(--mono); color: var(--ink); }
+.ph-dscore span { font: 600 9px var(--mono); letter-spacing: .1em; color: var(--faint); }
+.ph-bell { flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; font-size: 16px; opacity: .35; filter: grayscale(1); }
+.ph-bell.on { opacity: 1; filter: none; background: rgb(255 181 46 / .15); box-shadow: 0 0 10px -3px #ffb52e; }
+.ph-checkin { display: grid; gap: 10px; }
+.ph-chips button.on, .ph-mkeys .btn.on { background: var(--accent); color: #04140a; }
+.ph-proof { margin-top: 10px; display: grid; gap: 8px; }
+.ph-word { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid rgb(255 255 255 / .12); background: var(--well); color: inherit; font: 14px var(--mono); }
+
+/* ---- Diet card (diet.js, option A of drafts/phone-diet-draft.html) ---- */
+.diet .d-bar { height: 10px; border-radius: 6px; background: var(--well); box-shadow: inset 0 2px 4px #000; overflow: hidden; margin: 2px 0 6px; }
+.diet .d-bar i { display: block; height: 100%; width: 0; background: var(--accent); box-shadow: 0 0 8px var(--accent); transition: width .4s var(--fold); }
+.diet .d-sum { display: flex; justify-content: space-between; font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); margin-bottom: 10px; }
+.diet .d-sum b { color: var(--ink); font-weight: 600; }
+.diet .d-meal { display: flex; gap: 10px; align-items: flex-start; padding: 10px; }
+.diet .d-meal + .d-meal { border-top: 1px solid rgb(255 255 255 / .05); }
+.diet .d-tick { width: 32px; height: 32px; flex: none; border-radius: 50%; border: 2px solid #3a3d44; background: none; color: #04140a; font-size: 15px; padding: 0; }
+.diet .d-meal.done .d-tick { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.diet .d-x { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); text-align: left; padding: 0; font: inherit; }
+.diet .d-x b { font-size: 15px; font-weight: 500; }
+.diet .d-x small { display: block; color: var(--faint); font-size: 12.5px; margin-top: 2px; }
+.diet .d-what { display: none; color: var(--muted); font-size: 13.5px; margin-top: 5px; line-height: 1.45; }
+.diet .d-meal.open .d-what { display: block; }
+.diet .d-meal.done .d-x b { color: var(--muted); }
+.diet .d-num { font: 12px var(--mono); color: var(--muted); text-align: right; flex: none; }
+.diet .d-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.diet .d-label { font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); width: 62px; flex: none; }
+.diet .d-weigh .ph-input { width: 110px; padding: 9px 12px; }
+.diet .d-weigh .btn { padding: 9px 12px; font-size: 11px; }
+.diet .d-trend { font: 11.5px var(--mono); color: var(--muted); margin: 8px 0 0; }
+.diet .d-trend b { color: var(--accent); font-weight: 600; }
+.diet .d-trend b.warn { color: #ffb52e; }
+.diet .d-spark { display: flex; align-items: flex-end; gap: 3px; height: 30px; margin-top: 6px; }
+.diet .d-spark i { flex: 1; background: #3a3d44; border-radius: 2px 2px 0 0; }
+.diet .d-spark i:last-child { background: var(--accent); }
+/* The git lamp on the Daily card (daily.js): a line, and a nag with TONIGHT / TOMORROW when it's red */
+.ph-gitline { display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-size: 13.5px; }
+.ph-gitline small { display: block; font: 10.5px var(--mono); color: var(--faint); margin-top: 2px; }
+.ph-led { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
+.ph-gitnag { padding: 12px; border-radius: 12px; border: 1px solid #5a2a27; background: linear-gradient(180deg, #2a1714, #1b1010); font-size: 13px; }
+.ph-gitnag b { display: block; margin-bottom: 4px; font: 600 10px var(--mono); letter-spacing: .12em; color: #ff8a7a; }
+.ph-gitnag p { margin: 0; }
+.ph-gitkeys { display: flex; gap: 6px; margin-top: 10px; }
+.ph-gitkeys .btn { flex: 1; padding: 10px 6px; font-size: 11px; }
+/* the big shop's groups on the shopping list (core/big-shop.js) */
+.ph-grp { font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--faint); margin: 12px 4px 5px; }
+#shop > .well + .well { margin-top: 8px; }
+/* the promise (core/promise.js): its name, and the 14-day strip of kept, late and broken */
+.ph-promise-name { font: 800 20px/1.15 system-ui, -apple-system, sans-serif; color: #f1f2f4; margin: 0; }
+.ph-strip { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; padding: 10px; border-radius: 9px; background: var(--well); box-shadow: inset 0 2px 5px rgb(0 0 0 / .7); }
+.ph-strip i { aspect-ratio: 1; border-radius: 3px; background: #2a2c31; }
+.ph-strip i.s-k { background: var(--accent); box-shadow: 0 0 6px -1px var(--accent); }
+.ph-strip i.s-l { background: #ffb52e; }
+.ph-strip i.s-b { background: #ff5d5d; }
+.ph-strip i.today { outline: 1px dashed var(--muted); outline-offset: 1px; }
+.ph-strip-sum { margin: 0; font: 600 10.5px var(--mono); letter-spacing: .08em; }

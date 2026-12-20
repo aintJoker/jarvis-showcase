@@ -1,0 +1,13 @@
+/* SHOP card (widgets/shopping.js): the shopping list, in the Tasks card's look */
+.shopping ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.shopping .add { display: flex; gap: 10px; }
+.shopping .item { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 8px 9px 12px; border-radius: 8px; background: #1b1c20; box-shadow: inset 0 1px 3px rgb(0 0 0 / .6); overflow: hidden; }
+.shopping .item input[type=checkbox] { width: 16px; height: 16px; margin: 0; flex: none; }
+.shopping .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.shopping .item.done .name { text-decoration: line-through; color: var(--faint); }
+.shopping .del { border: 0; background: none; color: var(--faint); cursor: pointer; font: 17px/1 system-ui, sans-serif; width: 24px; height: 24px; border-radius: 6px; flex: none; }
+.shopping .del:hover { color: var(--ink); background: var(--well); box-shadow: inset 0 1px 3px #000; }
+.shopping .drain { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform-origin: left; animation: shop-drain var(--clear) linear calc(var(--left) - var(--clear)) forwards; }
+@keyframes shop-drain { to { transform: scaleX(0); } }
+.shopping .none { font-size: 12.5px; color: var(--faint); padding: 4px 6px; }
+.shopping .count { font: 600 10px var(--mono); letter-spacing: .08em; color: var(--accent); }
